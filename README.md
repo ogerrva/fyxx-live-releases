@@ -58,7 +58,7 @@ Acesse a **[Página da Última Release](https://github.com/ogerrva/fyxx-live-rel
 - **`FyxxLive-Portable.exe` (Portátil):** Executável único — baixe e abra direto, sem instalar.
 
 ### Android (Celular / Tablet)
-- **`FyxxLive-Android-v1.2.0.apk`:** App Android nativo com interface mobile dedicada para assistir às lives P2P em tela cheia (vertical/horizontal), trocar resolução/FPS, ver espectadores, adicionar amigos e pedir para transmitir.
+- **`FyxxLive-Android-v1.2.1.apk`:** App Android nativo com interface mobile dedicada para assistir às lives P2P em tela cheia (vertical/horizontal), trocar resolução/FPS, ver espectadores, adicionar amigos e pedir para transmitir.
 
 ---
 
