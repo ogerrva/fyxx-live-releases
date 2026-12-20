@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baixar FYXX LIVE para Android (APK)</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b1742 0%, #090d16 65%);
+      color: #f8fafc;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 21px; margin-bottom: 8px; }
+    p { font-size: 14px; color: #94a3b8; line-height: 1.5; margin-bottom: 20px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22d3ee, #6366f1 55%, #a855f7);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      margin-bottom: 12px;
+    }
+    .sub-link {
+      display: inline-block;
+      color: #a5b4fc;
+      font-size: 13px;
+      text-decoration: none;
+      margin-top: 4px;
+    }
+    .hint {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.65);
+      font-size: 12px;
+      color: #cbd5e1;
+      text-align: left;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="logo.png" alt="FYXX LIVE" />
+    <div><span class="badge" id="verBadge">ANDROID APK</span></div>
+    <h1>FYXX LIVE para Android</h1>
+    <p id="statusText">Preparando o download direto da versão mais recente do aplicativo...</p>
+    <a class="btn" id="downloadBtn" href="https://github.com/ogerrva/fyxx-live-releases/releases/latest">Baixar APK Agora</a>
+    <a class="sub-link" href="https://ogerrva.github.io/fyxx-live-releases/">Abrir página completa do FYXX LIVE</a>
+    <div class="hint">
+      <strong>Como instalar no Android:</strong><br/>
+      1. Conclua o download do arquivo <code>.apk</code>.<br/>
+      2. Toque no arquivo baixado e permita a instalação pelo navegador.<br/>
+      3. Entre com a mesma conta do PC para usar câmera PiP, assistir e transferir lives!
+    </div>
+  </div>
+  <script>
+    (async function () {
+      const fallback = "https://github.com/ogerrva/fyxx-live-releases/releases/latest";
+      const btn = document.getElementById("downloadBtn");
+      const status = document.getElementById("statusText");
+      const badge = document.getElementById("verBadge");
+      try {
+        const res = await fetch("https://api.github.com/repos/ogerrva/fyxx-live-releases/releases/latest", {
+          headers: { "Accept": "application/vnd.github+json" }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rel = await res.json();
+        const tag = rel.tag_name || "";
+        const apk = (rel.assets || []).find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
+        if (apk && apk.browser_download_url) {
+          const mb = apk.size ? ` (${(apk.size / (1024 * 1024)).toFixed(1)} MB)` : "";
+          badge.textContent = `ANDROID APK • ${tag}`;
+          btn.href = apk.browser_download_url;
+          btn.textContent = `Baixar ${apk.name}${mb}`;
+          status.textContent = "Seu download foi iniciado automaticamente! Se não começar em 2 segundos, toque no botão abaixo.";
+          window.location.href = apk.browser_download_url;
+          return;
+        }
+      } catch (_) {}
+      btn.href = fallback;
+      status.textContent = "Toque no botão abaixo para baixar a versão mais recente do APK Android.";
+    })();
+  </script>
+</body>
+</html>
