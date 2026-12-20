@@ -22,8 +22,16 @@
 
 <br />
 
+<a href="https://ogerrva.github.io/fyxx-live-releases/">
+  <img src="https://img.shields.io/badge/%F0%9F%8C%90%20SITE%20OFICIAL%20FYXX%20LIVE-06B6D4?style=for-the-badge" height="40" alt="Site Oficial FYXX LIVE" />
+</a>
+&nbsp;
 <a href="https://github.com/ogerrva/fyxx-live-releases/releases/latest">
-  <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20BAIXAR%20PARA%20WINDOWS%20%26%20ANDROID%20(GR%C3%81TIS)-6366F1?style=for-the-badge" height="42" alt="Baixar FYXX LIVE Grátis" />
+  <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20BAIXAR%20WINDOWS%20%26%20ANDROID-6366F1?style=for-the-badge" height="40" alt="Baixar FYXX LIVE Grátis" />
+</a>
+&nbsp;
+<a href="https://github.com/ogerrva/fyxx-live-releases/discussions">
+  <img src="https://img.shields.io/badge/%F0%9F%92%AC%20PERGUNTAS%20%26%20RESPOSTAS%20(Q%26A)-A855F7?style=for-the-badge" height="40" alt="Comunidade Q&A" />
 </a>
 
 </div>
